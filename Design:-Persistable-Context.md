@@ -50,6 +50,8 @@ The value set in the config is passed to the plugin. These items are defined by 
 #### `default` identifier    
 `default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
 
+DCJ: In you example above - which is the default ? Can the default also be existing in memory context if not specified ?
+
 ## Executing plugin specific function  
 Currently, `get` / `set` / `keys` is only methods to handle Context.  
 In Redis and others, an atomic API such as `INCR` can be used, but it can not be used in the current.  
@@ -63,3 +65,5 @@ It executes plugin specific function  passed in the argument `command`.
 | command | The function name to execute |
 | key | The key to pass 'command' |
 | value | The value to pass 'command' |
+
+DCJ: Is any return value just like a get  ? 
