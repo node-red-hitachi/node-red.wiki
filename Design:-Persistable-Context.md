@@ -50,7 +50,7 @@ The value set in the config is passed to the plugin. These items are defined by 
 #### `default` identifier    
 `default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
 
-DCJ: In you example above - which is the default ? Can the default also be existing in memory context if not specified ?
+> DCJ: In your example above - which is the default ? Can the default also be existing in memory context if not specified ?
 
 ## Executing plugin specific function  
 Currently, `get` / `set` / `keys` is only methods to handle Context.  
@@ -66,4 +66,4 @@ It executes plugin specific function  passed in the argument `command`.
 | key | The key to pass 'command' |
 | value | The value to pass 'command' |
 
-DCJ: Is any return value just like a get  ? 
+> DCJ: Is any return value just like a get  ? 
