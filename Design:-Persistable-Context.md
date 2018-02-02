@@ -29,14 +29,15 @@ If you want to access the external storage, add the prefix(*) to the key of cont
 
   If prefix is not added, data in current local memory is accessed.
 
-#### how to use in function node
+### how to use in function node
+![function](https://github.com/node-red-hitachi/node-red/wiki/images/inFunction.png)
 
+### how to use in change node (or other nodes)
+![change](https://github.com/node-red-hitachi/node-red/wiki/images/inChange.png)
 
-#### how to use in change node (or other nodes)
-
-
-#### Configuration
-The `contextModule` property in settings.js can be used to identify a plugin to use.  
+### Configuration
+The `contextStorage` property in settings.js can be used to identify a plugin to use.  
+![contextStorage](https://github.com/node-red-hitachi/node-red/wiki/images/contextStorage.png)
 
 
 * **identifier**  
