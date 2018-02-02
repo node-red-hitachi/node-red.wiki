@@ -25,7 +25,7 @@ If you want to access the external storage, add the prefix(*) to the key of cont
 
    e.g. `$redis.id`
 
-   `identifier` is optional and defined in settings.js. see [Configuration].
+   `identifier` is optional and defined in settings.js. see [Configuration](#configuration).
 
   If prefix is not added, data in current local memory is accessed.
 
