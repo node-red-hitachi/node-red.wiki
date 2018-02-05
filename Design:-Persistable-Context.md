@@ -37,8 +37,38 @@ If you want to access the external storage, add the prefix(*) to the key of cont
 
 ### Configuration
 The `contextStorage` property in settings.js can be used to identify a plugin to use.  
-![contextStorage](https://github.com/node-red-hitachi/node-red/wiki/images/contextStorage.png)
-
+  
+**settings.js**
+```JavaScript
+contextStorage : {
+    file:{                        // identifer
+        module:"localfilesystem", // module
+        config:{                  // config
+            dir:"/"
+        }
+    },
+    redis:{
+        module:"redis",
+        config:{
+            host:"172.0.0.1",
+            port:6379,
+            namespace:"nodered"
+        }
+    },
+    default:{
+        module:"mysql",
+        config:{
+            host:"172.0.0.1",
+            port:3306,
+            user:"root",
+            password:"",
+            database:"test"
+        }
+    }
+    // you can use `file` as the `default`.
+    // get default(){ return this.file }
+}
+```
 
 * **identifier**  
 The identifier is used to identify which plugin to use on Node-RED.
@@ -50,7 +80,14 @@ The value set in the config is passed to the plugin. These items are defined by 
 #### `default` identifier    
 `default` is special identifier. If an undefined identifier is used, Node-RED will use the plugin defined as `default`. `default` can be used with `$.key` (also can be used with `$default.key`).  
 
-> DCJ: In your example above - which is the default ? Can the default also be existing in memory context if not specified ?
+> DCJ: In your example above - which is the default ? 
+>> HU: I added the default example in above.  
+
+> DCJ: Can the default also be existing in memory context if not specified ?  
+>> HU:  
+>> I think it is better to use existing memory context if `default` is not specified.  
+>> but I'm worry that a user may continue to use existing memory context unintentionally.  
+>> I think Node-RED should send warn to user. (but it will be too noisy...)
 
 ## Executing plugin specific function  
 Currently, `get` / `set` / `keys` is only methods to handle Context.  
@@ -58,7 +95,7 @@ In Redis and others, an atomic API such as `INCR` can be used, but it can not be
 So we provide `run` method to execute plugin specific function .  
 
 ### run(command, key, value)
-It executes plugin specific function  passed in the argument `command`.  
+It executes plugin specific function passed in the argument `command`.  
 
 | Argument | Description |
 | -------- | -------- |
@@ -67,3 +104,6 @@ It executes plugin specific function  passed in the argument `command`.
 | value | The value to pass 'command' |
 
 > DCJ: Is any return value just like a get  ? 
+>> HU:  
+>> Yes, `run` returns a value that plugin specific function returns.  
+>> And if the plugin return nothing like a `set`, `run` will return `undefined`.
