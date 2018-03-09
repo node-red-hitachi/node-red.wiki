@@ -107,3 +107,19 @@ It executes plugin specific function passed in the argument `command`.
 >> HU:  
 >> Yes, `run` returns a value that plugin specific function returns.  
 >> And if the plugin return nothing like a `set`, `run` will return `undefined`.
+
+## Considerations
+* Serializing/Deserializsing JavaScript Objects  
+`Object` can be stored in current memory context, but most external storage cannot handle `Object` as it is. So Node-RED or plugin should serialize/deserialize `Object`.
+> HU: Persistable Context serializes/deserializes `Objects` using JSON.  
+>     If there are some problems, we will consider how solve those.
+ 
+* Directly accessing Object property   
+A user can directly access Object property in current memory context as following.
+```JavaScript
+var onj = {"bar":1};
+flow.set("foo", obj);
+flow.get("foo.bar"); // return 1
+```
+> HU: Persistable Context do not support this.  
+>     If there are some problems, we will consider how solve those.
