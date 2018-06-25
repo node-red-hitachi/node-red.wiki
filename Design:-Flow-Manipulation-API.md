@@ -17,7 +17,7 @@ messages emitted from nodes.
 When development is finished, we have to disable or eliminate debug output.
 However, it take time to effort to do it by hand.
 
-case-debugnode.png
+![case-debugnode.png](https://github.com/node-red-hitachi/node-red/wiki/images/case-debugnode.png)
 
 
 #### Requirements
@@ -36,7 +36,7 @@ single flow execution.  When a flow is deployed from editor,
 deployment handler modifies the flow and distribute it appropriately
 among runtimes.
 
-case-multiruntime.png
+![case-multiruntime.png](https://github.com/node-red-hitachi/node-red/wiki/images/case-multiruntime.png)
 
 #### Requirements
 - In Runtime:
@@ -54,7 +54,7 @@ Node-RED's flow editing facility makes programming easier.
 If we can use Node-RED editor to write a program runs on another platform,
 we could increase productivity.
 
-case-otherruntime.png
+![case-otherruntime.png](https://github.com/node-red-hitachi/node-red/wiki/images/case-otherruntime.png)
 
 #### Requirements
 - In Editor or runtime
@@ -71,7 +71,7 @@ automatically generate stub to interact things.
 For example, W3C Web of Things uses "Thing Description", and OCF uses "Swagger/OpenAPI"
 for describe interface of Things.
 
-case-generation.png
+![case-generation.png](https://github.com/node-red-hitachi/node-red/wiki/images/case-generation.png)
 
 #### Requirements
 - In external systems
@@ -81,7 +81,7 @@ case-generation.png
 
 ## API Overview
 
-api-overview.png
+![api-overview.png](https://github.com/node-red-hitachi/node-red/wiki/images/api-overview.png)
 
 Flow Manipulation API is used in Editor, Runtime, and custom code module between Editor and Runtime.  A custom code module is used to modify flow definition, distribute multiple runtime, convert flow definition to configuration file of other execution environment, and so on.
 
