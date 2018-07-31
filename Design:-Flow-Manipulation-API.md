@@ -83,12 +83,13 @@ for describe interface of Things.
 
 ![api-overview.png](https://github.com/node-red-hitachi/node-red/wiki/images/api-overview.png)
 
-Flow Manipulation API is used in Editor, Runtime, and custom code module between Editor and Runtime.  A custom code module is used to modify flow definition, distribute multiple runtime, convert flow definition to configuration file of other execution environment, and so on.
+Flow Manipulation API is used in Editor, Runtime, and custom code module between Editor and Runtime.  A custom code module is used to modify flow definition, distribute multiple runtime, convert flow definition to configuration file of other execution environment, and so on. 
+The API can be used in stand-alone CLI application (4th use case).
 
-- JavaScript API on browser-side
+- JavaScript API for browser-side
   - Create/Read/Update/Delete nodes/flows in editor
   - Serialize flow object
-- Javascript API on server-side 
+- Javascript API for server-side, stand-alone CLI application
   - Serialize/deserialize flow object
   - Create/Read/Update/Delete nodes/flows
   - Export/Import a flow in well-defined format
@@ -98,30 +99,130 @@ Similar Flow Manipulation API in browser-side is future work due to its complexi
 
 ### Flow Model
 
-It can be based on [Design: Flow file format v2](https://github.com/node-red/node-red/wiki/Design%3A-Flow-file-format-v2).
+Based on [Design: Flow file format v2](https://github.com/node-red/node-red/wiki/Design%3A-Flow-file-format-v2).
 
-### Basic Operations
+![fmapi-model](https://github.com/node-red-hitachi/node-red/wiki/images/fmapi-model.png) 
 
-_To be determined_
+### Operations
 
-### Bulk Operations
+#### FlowSet Class
+- constructor()
+  - create empty flowset
+- static copyFlow(flowset, flowId)
+  - create flowset from a flow of other FlowSet
+- static parseFlow(string or array)
+  - create Flowset from flow.json string or parsed array
+  - returns: FlowSet object
+- generator()
+  - iterate over all nodes in this flowset.
+- getNode(nodeId)
+  - retrieve a node in this FlowSet by its node Id
+  - returns: Node object
+- getFlow/Config/Subflow(nodeId)
+  - retrieve a flow/config/subflow in this FlowSet by its node Id
+  - returns: Flow/Config/Subflow object
+- prev(nodeId)
+  - retrieve nodes which output port is connected to the node.
+  - returns: Array of Node objects.
+- next(nodeId)
+  - retrieve nodes which the node's output port is connected to.
+  - returns: Array of Node objects.
+- insert(nodeId, port, prevNodeId, prevNodePort, nextNode)
+  - insert the node between prevNode and nextNode
+  - port is output port number of inserting node
+  - prevNodePort id output port number of node in front of inserting node 
+  - if there is a link from prev node to nextNode, the link is unconnected.
+  - returns: none.
+- remove(nodeId)
+  - remove the node from Nodeset
+  - returns: removed node object.
+- serialize(format-string)
+  - seriazlize FlowSet to designated format
+  - format-string: "JSON-1", "JSON-2", "YAML-1", etc.
+  - returns: serialized flowset
+- connected(nodeId)
+  - get connected nodes of the designated node.
+  - returns: array of nodeIds
+- diff(flowset)
+  - analyse difference of two flow set
+  - returns: node ids of added, deleted, changed nodes 
+  
 
-_To be determined_
+#### Flow Class
+- constructor(nodeid, name)
+  - create empty flow.
+- generator()
+  - iterate over nodes in this flow
+- addNode(node)
+  - add Node to this Flow
+- getNode(nodeId)
+  - retrieve a node by its id
+- prev(nodeId)
+  - retrieve nodes which output port is connected to the node.
+  - returns: Array of Node objects.
+- next(nodeId)
+  - retrieve nodes which the node's output port is connected to.
+  - returns: Array of Node objects.
+- insert(nodeId, port, prevNodeId, prevNodePort, nextNode)
+  - insert the node between prevNode and nextNode
+  - port is output port number of inserting node
+  - prevNodePort id output port number of node in front of inserting node
+  - if there is a link from prev node to nextNode, the link is unconnected.
+  - returns: none.
+- remove(nodeId)
+  - remove the node from Nodeset
+  - returns: removed node object.
+- diff(flow)
+  - analyse difference of two flows
+  - returns: node ids of added, deleted, changed nodes
 
-### Utility Functions
 
-_To be determined_
+#### Subflow Class
+- constructor(nodeid, name)
+  - create empty subflow.
+- generator()
+  - iterate over nodes in this subflow
+- addNode(node)
+  - add Node to this Flow
+- getNode(nodeId)
+  - retrieve a node by its id
+- prev(nodeId)
+  - retrieve nodes which output port is connected to the node.
+  - returns: Array of Node objects.
+- next(nodeId)
+  - retrieve nodes which the node's output port is connected to.
+  - returns: Array of Node objects.
+- setInOutNode(numIn, numOut)
+  - create input/output ports as special node.
+- insert(nodeId, port, prevNodeId, prevNodePort, nextNode)
+  - insert the node between prevNode and nextNode
+  - port is output port number of inserting node
+  - prevNodePort id output port number of node in front of inserting node 
+  - if there is a link from prev node to nextNode, the link is unconnected.
+  - returns: none.
+- remove(nodeId)
+  - remove the node from Nodeset
+  - returns: removed node object.
+- diff(flow)
+  - analyse difference of two flows
+  - returns: node ids of added, deleted, changed nodes
+
+#### Node Class
+- constructor(nodeid)
+  - create empty node.
+- connectTo(fromport, nextNodeId)
+  - connect the node to designated node.
+- unconnectTo(fromport, nextNodeId)
+  - unconnect the node from designated node.
+
+#### Config Class
+- constructor(nodeid, name)
+  - create empty config node.
 
 ## Related works
 
 - [Design: Flow file format v2](https://github.com/node-red/node-red/wiki/Design%3A-Flow-file-format-v2)
 
 - [Design: Runtime Editor Split](https://github.com/node-red/node-red/wiki/Design%3A-Runtime-Editor-Split)
-
-## Appendix
-
-- Existing Flow-related functions(_To be described_)
-
-- Flow Manipulation API reference(_To be described_)
 
 
