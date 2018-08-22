@@ -103,6 +103,8 @@ When you set arguments of each node, follow the following steps.
 1. See the information tab of the node.
 1. Check the key and value and set them to the argument.
 
+The following picture indicates how to check the argument value of `setPayload` function of `20_inject_page.js`.
+
 ![overview](https://github.com/node-red-hitachi/node-red/wiki/images/UiTest_arguments.png)
 
 #### Nodes
