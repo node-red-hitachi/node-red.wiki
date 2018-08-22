@@ -1,7 +1,7 @@
 ## Overview
 This is an overview of UI testing framework.
 
-![overview]()
+![overview](https://github.com/node-red-hitachi/node-red/wiki/images/UiTest_Overview.png)
 
 ### Target reader
 *  Node-red editor developers
@@ -102,6 +102,8 @@ When you set arguments of each node, follow the following steps.
 1. Edit the node as you want to run on the UI test.
 1. See the information tab of the node.
 1. Check the key and value and set them to the argument.
+
+![overview](https://github.com/node-red-hitachi/node-red/wiki/images/UiTest_arguments.png)
 
 #### Nodes
 * test/editor/pageobjects/nodes/node_page.js
