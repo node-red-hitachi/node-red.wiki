@@ -1,24 +1,26 @@
-## Overview
+_**This is a draft version to be reviewed.**_
+
+# Overview
 This is an overview of UI testing framework.
 
 ![overview](https://github.com/node-red-hitachi/node-red/wiki/images/UiTest_Overview.png)
 
-### Target reader
+## Target reader
 *  Node-red editor developers
 *  Node-red core node developers  
 
-### Prerequisites
+## Prerequisites
 *  OS: mac OS/ Linux / Windows
  *  You cannot test on Raspberry Pi.
 *  Browser: The latest version of Chrome
 
-## Usage
-### Install
+# Usage
+## Install
 Follow the steps of how to get started for developers so that the components for running UI test are installed.
 
 *  https://github.com/node-red/node-red#developers
 
-### Run
+## Run
 
 * Build and run tests without opening a browser.
 ```
@@ -35,7 +37,7 @@ grunt test-ui --non-headless
 grunt webdriver [--non-headless]
 ```
 
-## Components
+# Components
 ### Separation of test specifications and object manipulations
 If a test script contains the XPATH of HTML elements here and there, once an HTML element of Node-RED editor was changed, all test scripts using such element will be affected.
 To narrow the range of influence, UI testing framework separates test specifications and object manipulations.
@@ -44,7 +46,7 @@ Test specifications only calls the APIs provided by Node-RED and does not contai
 Those details appear only in page objects.
 When developers modified Node-RED editor, they needs to modify only page objects.
 
-### Folder structure
+## Folder structure
 | Path | Description |
 | -------- | -------- |
 | test/editor/pageobjects | page objects that were affected by the change of elements  |
@@ -58,11 +60,11 @@ When developers modified Node-RED editor, they needs to modify only page objects
 | test/nodes | node specific test scenarios (Currently there are no UI tests for nodes though) |
 
 
-## API
-### Editor
+# API
+## Editor
 Contains the page objects for manipulating the objects on the Node-RED editor.
 
-#### Workspace
+### Workspace
 * test/editor/pageobjects/editor/workspace_page.js
 
 Provides the functionality that operates on a workspace.
@@ -73,7 +75,7 @@ Provides the functionality that operates on a workspace.
 | deleteAllNodes() | Deletes all nodes on a workspace. This function is basically called before each test case. |
 | deploy() | Hits a deploy button. |
 
-#### Debug tab
+### Debug tab
 * test/editor/pageobjects/editor/debugTab_page.js
 
 Provides the functionality that operates on a debug tab.
@@ -84,18 +86,7 @@ Provides the functionality that operates on a debug tab.
 | getMessage(index) | Returns an `index`-th message on the debug window. If `index` is omitted, returns the first message. |
 | clearMessage() | Clears all messages on debug tab. |
 
-### Utility
-Contains the utilities for testing.
-
-#### util
-* test/editor/pageobjects/util/spec_util_page.js
-
-| Function | Description |
-| -------- | ----------- |
-| pause(msec) | Pause for a specified number of milliseconds. |
-
-
-### Nodes 
+## Nodes 
 Contains the page objects related to manipulate nodes.
 When you set arguments of each node, follow the following steps.
 1. Add a node on the Node-RED.
@@ -107,7 +98,7 @@ The following picture indicates how to check the argument value of `setPayload` 
 
 ![overview](https://github.com/node-red-hitachi/node-red/wiki/images/UiTest_arguments.png)
 
-#### Nodes
+### Nodes
 * test/editor/pageobjects/nodes/node_page.js
 
 Provides the functionality that contains the common operation among all nodes.
@@ -118,7 +109,7 @@ Provides the functionality that contains the common operation among all nodes.
 | clickOk() | Hits a Done button on edit tab. |
 | connect(targetNode) | Connects a wire to a `targetNode`. `targetNode` is the object that `Workspace.addNode` returns. |
 
-#### Inject node
+### Inject node
 * test/editor/pageobjects/nodes/core/core/20-inject_page.js
 
 Provides the functionality that operates an inject node.
@@ -131,7 +122,7 @@ Provides the functionality that operates an inject node.
 | setRepeat(repeatType) | Sets a repeat type. `repeatType` is one of `none`, `interval`, `intervalBetweenTimes`, or `atASpecificTime` (note: `repeatType` is not a key of inject node.) |
 | setRepeatInterval(repeat) | Sets the interval of repeat (sec). This function can be called only when `interval` was specified for `setRepeatType` function. |
 
-#### Debug node
+### Debug node
 * test/editor/pageobjects/nodes/core/core/58-debug_page.js
 
 Provides the functionality that operates a debug node.
@@ -140,7 +131,7 @@ Provides the functionality that operates a debug node.
 | -------- | ----------- |
 | setOutput(complete) | Sets an output type. If `complete` is `true`, outputs complete message. Otherwise, specifies the path of msg. |
 
-#### Function node
+### Function node
 * test/editor/pageobjects/nodes/core/core/80-function_page.js
 
 Provides the functionality that operates a function node.
@@ -149,7 +140,7 @@ Provides the functionality that operates a function node.
 | -------- | ----------- |
 | setFunction(func) | Sets a JavaScript code. |
 
-#### Template node
+### Template node
 * test/editor/pageobjects/nodes/core/core/80-template_page.js
 
 Provides the functionality that operates a template node.
@@ -160,7 +151,7 @@ Provides the functionality that operates a template node.
 | setFormat(format) | Sets a syntax type (not format!). |
 | setTemplate(template) | Sets a template text. |
 
-#### Httpin node
+### Httpin node
 * test/editor/pageobjects/nodes/core/io/21-httpin_page.js
 
 Provides the functionality that operates an httpin node.
@@ -170,7 +161,7 @@ Provides the functionality that operates an httpin node.
 | setMethod(method) | Sets a method type. |
 | setUrl(url) | Sets a Url. |
 
-#### Httprequest node
+### Httprequest node
 * test/editor/pageobjects/nodes/core/io/21-httprequest_page.js
 
 Provides the functionality that operates an httprequest node.
@@ -181,7 +172,7 @@ Provides the functionality that operates an httprequest node.
 | setUrl(url) | Sets a Url. |
 | setReturn(ret) | Sets a return type of response. |
 
-#### Change node
+### Change node
 * test/editor/pageobjects/nodes/core/logic/15-change_page.js
 
 Provides the functionality that operates a change node.
@@ -193,7 +184,7 @@ Provides the functionality that operates a change node.
 | ruleMove(p, to, index) | Moves or rename a `index`-th rule. |
 | addRule() | Adds a rule. |
 
-#### Range node
+### Range node
 * test/editor/pageobjects/nodes/core/logic/16-range_page.js
 
 Provides the functionality that operates a range node.
@@ -203,7 +194,7 @@ Provides the functionality that operates a range node.
 | setAction(action) | Sets a action type. |
 | setRange(minin, maxin, minout, maxout) | Sets a range. |
 
-#### HTML node
+### HTML node
 * test/editor/pageobjects/nodes/core/parsers/70-HTML_page.js
 
 Provides the functionality that operates an html node.
@@ -212,7 +203,7 @@ Provides the functionality that operates an html node.
 | -------- | ----------- |
 | setSelector(tag) | Sets a selector to extract a specific element. |
 
-#### Filein node
+### Filein node
 * test/editor/pageobjects/nodes/core/storage/50-filein_page.js
 
 Provides the functionality that operates a filein node.
@@ -222,7 +213,17 @@ Provides the functionality that operates a filein node.
 | setFilename(filename) | Sets an input file name. |
 | setOutput(format) | Sets a format type. |
 
-### Helper
+## Utility
+Contains the utilities for testing.
+
+### util
+* test/editor/pageobjects/util/spec_util_page.js
+
+| Function | Description |
+| -------- | ----------- |
+| pause(msec) | Pause for a specified number of milliseconds. |
+
+## Helper
 Helper script contains the API to operate Node-RED server.
 
 * test/editor/editor_helper.js
@@ -234,26 +235,26 @@ Helper script contains the API to operate Node-RED server.
 | url() | Returns the URL that the Node-RED is running. Since the port number is ephemeral, you have to call this API when you need URL of Node-RED server. |
 
 
-## Development
-### Settings
+# Development
+## Settings
 The setting file for UI test is `test/editor/wdio.conf.js`. The following settings affects the behavior of UI test.
 * capabilities.maxInstances: This number of test scripts are executed in parallel. As the UI test runs much slower than the runtime test, UI test scripts should be executed in parallel. But if the number is too large, the machine may not be able to handle all of them and runs much slower as a result.
 * mochaOpts.timeout: This value affects all UI test scripts. If you write the test case that takes more than this `timeout` value, it would be good to specify `this.timeout([milliseconds]);` at the beginning of the test case instead of changing this `timeout` value.
 
 
-### Write test code in a synchronous manner
+## Write test code in a synchronous manner
 UI test scripts are executed in a synchronous manner (see `sync` parameter in wdio.conf.js). It means that you cannot use callback during the test basically.
 - If you want to wait for a while:
   - Use `pause` function in `spec_util_page`.
 - If you still need to process asynchronously:
   - Use `browser.call` of WebDriver IO (see `editor_helper.js`).
 
-### Create a test case
-#### How to create a test script
+## Create a test case
+### How to create a test script
 - The file name of UI test script must ends with `_uispecs.js`.
 - As multiple test scenarios are executed at the same time, the total testing time of each script should be nearly equal like three minutes. (Otherwise, you need to wait for a single long test scenario.)
 
-#### Type of test scripts
+### Type of test scripts
 - UI test scripts are classified broadly into three categories so far, scenario based script, editor based script, and node based script.
   - Scenario based script: Test scripts based on a scenario such as cookbook.
   - Editor based script: Test scripts for Node-RED UI such as workspace, menu, etc.
@@ -261,7 +262,7 @@ UI test scripts are executed in a synchronous manner (see `sync` parameter in wd
 
 Since they might be intersected, you need to consider which category is appropriate for the each script.
 
-#### Example
+### Example
 Here's an example of test scenario: 
 ```javascript
     it('should output a timestamp', function() {
@@ -278,15 +279,15 @@ Here's an example of test scenario:
     });
 ```
 
-### Create a page object
+## Create a page object
 *  The file name of a page object must ends with `_page.js`.
 
-#### Naming rule
+### Naming rule
 Basic rule is as follows:
 * Function name: The title shown on the left on edit node window (e.g. setPayload, setTopic for inject node).
 * Argument name: The key name shown on the information tab. If you cannot see it, click `show more` link. (e.g. payload, payloadType for inject node)
 
-#### Manipulate a browser
+### Manipulate a browser
 * [WEBDRIVERIO DOCS](http://webdriver.io/api.html) explains manipulation APIs.
 
 To check the CSS selector or XPath of the target element that you want to manipulate:
@@ -298,5 +299,5 @@ To check the CSS selector or XPath of the target element that you want to manipu
 1. Right click -> [Copy] -> [Copy selector] or [Copy XPath]. Then the CSS selector or XPATH is copied to the clipboard.
 
 
-## Tips  
+# Tips  
 * When running UI test with --non-headless option, if you move your mouse on the on-going testing window, it may affect the test and will be failed.
