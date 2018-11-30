@@ -21,4 +21,11 @@ Basic requirements of this tool are as follows.
 
 
 # Development
+## Test node
+
+## Sidebar
+User can do the following actions on test sidebar.
+- Choose test cases to run.
+- Click `Run` button to start testing.
+- See the result of each test case.
 
