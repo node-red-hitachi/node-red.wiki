@@ -22,6 +22,11 @@ Basic requirements of this tool are as follows.
 
 # Development
 ## Test node
+There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node, and test-out node receives a message on behalf of the actual output node such as http-response node.
+
+### test-in node
+
+### test-out node
 
 ## Sidebar
 User can do the following actions on test sidebar.
@@ -29,3 +34,4 @@ User can do the following actions on test sidebar.
 - Click `Run` button to start testing.
 - See the result of each test case.
 
+![Sidebar of flow testing](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/flowtesting_sidebar.png)
