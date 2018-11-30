@@ -23,10 +23,18 @@ Basic requirements of this tool are as follows.
 # Development
 ## Test node
 There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node, and test-out node receives a message on behalf of the actual output node such as http-response node.
+One test case consists of exactly one test-in node and one test-out node.
+
+The requirements of test node are as follows.
+- Do nothing when it is NOT in a testing mode.
+- Appear only in a testing mode.
+- Substitute input node and output node in a testing mode. (named as `shadowing`)
 
 ### test-in node
+Test-in node specifies one or more test patterns so that one test-in node can run multiple test cases.
 
 ### test-out node
+Test-out node verifies whether the received message is exactly the expected value or not.
 
 ## Sidebar
 User can do the following actions on test sidebar.
@@ -35,3 +43,14 @@ User can do the following actions on test sidebar.
 - See the result of each test case.
 
 ![Sidebar of flow testing](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/flowtesting_sidebar.png)
+
+## Flow data
+Need to consider how to store the information of test nodes.  There are two options.
+#1 is to store into flow.json. #2 is to create a new file test.json.
+
+- flow.json
+ - Easy to share flow data including test data.
+ - Data will get larger even if a user does not need to run a test.
+- test.json
+ - Can divide production code and test code.
+ - Affect to storage API to load a new file.
