@@ -49,8 +49,8 @@ Need to consider how to store the information of test nodes.  There are two opti
 #1 is to store into flow.json. #2 is to create a new file test.json.
 
 - flow.json
- - Easy to share flow data including test data.
- - Data will get larger even if a user does not need to run a test.
+  - Easy to share flow data including test data.
+  - Data will get larger even if a user does not need to run a test.
 - test.json
- - Can divide production code and test code.
- - Affect to storage API to load a new file.
+  - Can divide production code and test code.
+  - Affect to storage API to load a new file.
