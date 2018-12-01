@@ -32,9 +32,16 @@ The requirements of test node are as follows.
 
 ### test-in node
 Test-in node specifies one or more test patterns so that one test-in node can run multiple test cases.
+Test-in node has the following properties.
+- message payload of test cases
+- target node to be substituted by test-in node
+- test-out node that you expect to receive a result message
 
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
+Test-out node has the following properties.
+- expected message payload
+- target node to be substituted by test-out node
 
 ## Sidebar
 User can do the following actions on test sidebar.
