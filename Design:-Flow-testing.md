@@ -5,7 +5,7 @@ _**This is a work in progress.**_
 Node-RED project already provides the tools for testing:
 - Runtime
 - [Node](https://github.com/node-red/node-red-node-test-helper)
-- Editor (under development)
+- [Editor](https://github.com/node-red/node-red/wiki/UI-testing) (under development)
 
 This design note focuses on realizing flow testing.
 
@@ -46,11 +46,23 @@ User can do the following actions on test sidebar.
 
 ## Flow data
 Need to consider how to store the information of test nodes.  There are two options.
-#1 is to store into flow.json. #2 is to create a new file test.json.
+Option 1 is to store into flow.json. Option 2 is to create a new file test.json.
 
-- flow.json
+- Option 1 (flow.json)
   - Easy to share flow data including test data.
   - Data will get larger even if a user does not need to run a test.
-- test.json
+- Option 2 (test.json)
   - Can divide production code and test code.
   - Affect to storage API to load a new file.
+
+## Testing mode
+As described in test node section, Node-RED needs to change the mode from production to testing, and vice versa.
+
+### Interface
+There are several candidates where to place an interface to switch the mode.
+1. `View` tab in User Settings.
+2. `Test` tab on the sidebar.
+3. Menu
+4. Somewhere on the editor view.
+
+As a user basically does not switch the mode often, Option 1 and 2 would be better than option 3 and 4.
