@@ -50,10 +50,13 @@ Assume that the following flow is a testing target.
 
 ![Testing target flow](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/production_flow.png)
 
-To test the above flow, add test-in node and test-out node.
+To test the above flow, change a mode to testing mode, and add test-in node and test-out node.
 
 ![Testing flow](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/testing_flow.png)
 
+To express the substitution with testing nodes, there are several design options.
+- Surround substituted nodes by a dotted line.
+- Connect a wire between substituted node and test in/out node (when clicked).
 
 ### Switch the mode
 There are several candidates where to place an interface to switch the mode.
