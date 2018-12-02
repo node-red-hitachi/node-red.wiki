@@ -32,11 +32,11 @@ The requirements of test node are as follows.
 ### test-in node
 Test-in node specifies one or more test patterns so that one test-in node can run multiple test cases.
 Test-in node has the following properties.
-- message payload of test cases
 - target node to be substituted by test-in node
 - test-out node that you expect to receive a result message
+- message payload of test cases
 
-Test-in node has two main properties, a node to be substituted and test cases.
+Test-in node has three main properties to specify the above three items.
 
 ![Testing in node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-in_node_properties.png)
 
