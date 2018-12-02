@@ -36,6 +36,10 @@ Test-in node has the following properties.
 - target node to be substituted by test-in node
 - test-out node that you expect to receive a result message
 
+Test-in node has two main properties, a node to be substituted and test cases.
+
+![Testing in node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-in_node_properties.png)
+
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
 Test-out node has the following properties.
