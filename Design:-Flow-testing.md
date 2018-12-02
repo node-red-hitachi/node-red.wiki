@@ -19,8 +19,7 @@ Basic requirements of this tool are as follows.
 1. Node-RED user does regression testing for the existing flows when updating Node-RED or services that connect with Node-RED.
 1. Node-RED automatically runs a test on Travis CI when pull request was posted.
 
-
-# Development
+# User interface
 ## Test node
 There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node, and test-out node receives a message on behalf of the actual output node such as http-response node.
 One test case consists of exactly one test-in node and one test-out node.
@@ -43,6 +42,30 @@ Test-out node has the following properties.
 - expected message payload
 - target node to be substituted by test-out node
 
+## Testing mode
+As described in test node section, Node-RED needs to change the mode from production to testing, and vice versa.
+
+### Difference of mode
+Assume that the following flow is a testing target.
+
+![Testing target flow](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/production_flow.png)
+
+To test the above flow, add test-in node and test-out node.
+
+![Testing flow](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/testing_flow.png)
+
+
+### Switch the mode
+There are several candidates where to place an interface to switch the mode.
+1. `View` tab in User Settings.
+2. `Test` tab on the sidebar.
+3. Menu
+4. Somewhere on the editor view.
+
+As a user basically does not switch the mode often, Option 1 and 2 would be better than option 3 and 4.
+
+
+
 ## Sidebar
 User can do the following actions on test sidebar.
 - Choose test cases to run.
@@ -61,15 +84,3 @@ Option 1 is to store into flow.json. Option 2 is to create a new file test.json.
 - Option 2 (test.json)
   - Can divide production code and test code.
   - Affect to storage API to load a new file.
-
-## Testing mode
-As described in test node section, Node-RED needs to change the mode from production to testing, and vice versa.
-
-### Interface
-There are several candidates where to place an interface to switch the mode.
-1. `View` tab in User Settings.
-2. `Test` tab on the sidebar.
-3. Menu
-4. Somewhere on the editor view.
-
-As a user basically does not switch the mode often, Option 1 and 2 would be better than option 3 and 4.
