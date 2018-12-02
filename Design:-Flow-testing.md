@@ -36,6 +36,10 @@ Test-in node has the following properties.
 - target node to be substituted by test-in node
 - test-out node that you expect to receive a result message
 
+Test-in node has two main properties, a node to be substituted and test cases.
+
+![Testing in node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-in_node_properties.png)
+
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
 Test-out node has the following properties.
@@ -50,10 +54,13 @@ Assume that the following flow is a testing target.
 
 ![Testing target flow](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/production_flow.png)
 
-To test the above flow, add test-in node and test-out node.
+To test the above flow, change a mode to testing mode, and add test-in node and test-out node.
 
 ![Testing flow](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/testing_flow.png)
 
+To express the substitution with testing nodes, there are several design options.
+- Surround substituted nodes by a dotted line.
+- Connect a wire between substituted node and test in/out node (when clicked).
 
 ### Switch the mode
 There are several candidates where to place an interface to switch the mode.
