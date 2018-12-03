@@ -22,7 +22,7 @@ Basic requirements of this tool are as follows.
 # User interface
 ## Test node
 There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node.  Test-out node receives a message on behalf of the actual output node such as http-response node.
-One test case consists of exactly one test-in node and one test-out node.
+One test case consists of exactly one test-in node and one test-out node.  One test case can cross tabs.
 
 ![Flow testing model](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/FlowTestingModel.png)
 
