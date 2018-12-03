@@ -3,7 +3,7 @@ _**This is a work in progress.**_
 # Description
 ## Test target
 Node-RED project already provides the tools for testing:
-- Runtime
+- [Runtime](https://github.com/node-red/node-red/wiki/Testing)
 - [Node](https://github.com/node-red/node-red-node-test-helper)
 - [Editor](https://github.com/node-red/node-red/wiki/UI-testing) (under development)
 
@@ -13,7 +13,7 @@ This design note focuses on realizing flow testing.
 Basic requirements of this tool are as follows.
 - Node-RED user can test flows without programming.
 - Node-RED uesr can see the test results on the editor.
-- The original flow should be tested.  If the testing target is a copied flow, sync problem will happen.
+- It should test the original flow as is.  If it tests a copied flow of the original one, sync problem will happen.
 
 ## Usecase
 1. Node-RED user does regression testing for the existing flows when updating Node-RED or services that connect with Node-RED.
@@ -21,7 +21,7 @@ Basic requirements of this tool are as follows.
 
 # User interface
 ## Test node
-There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node, and test-out node receives a message on behalf of the actual output node such as http-response node.
+There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node.  Test-out node receives a message on behalf of the actual output node such as http-response node.
 One test case consists of exactly one test-in node and one test-out node.
 
 The requirements of test node are as follows.
