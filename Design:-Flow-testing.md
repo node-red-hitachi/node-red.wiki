@@ -98,3 +98,6 @@ Option 1 is to store into flow.json. Option 2 is to create a new file test.json.
 - Option 2 (test.json)
   - Can divide production code and test code.
   - Need a function for storage API to load a new file.
+
+## Test driver
+Needs additional discussion about which test driver should be used.  If it is possible to show test results on the sidebar using Mocha, using Mocha would be good.  Otherwise, we may need to implement test driver by ourselves.
