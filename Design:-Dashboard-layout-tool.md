@@ -11,5 +11,13 @@ There are several requirements that this layout tool should satisfy.
 5. (optional) Change the size of a group.
 
 # User interface
+To show the layout tool of dashboard, Add `layout` button on the tab menu.
+
+![dashboard sidebar](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/layout_tool/dashboard_sidebar.png)
+
+When a user clicks the `layout` button, the window of a layout tool will appear.  It should look like the maximized window of function node.
+After a user adjusts the layout on the window:
+- If the user clicks `Done` button, the change will be affected on the editor.
+- If the user clicks `Cancel` button, the change will be discarded.
 
 # Development
