@@ -68,6 +68,7 @@ To express the substitution with testing nodes, there are several design options
 - Connect a wire between substituted node and test in/out node (when clicked).
 
 ### Switch the mode
+A user can see only the original flow without test nodes if Node-RED provides the functionality switching a mode.  This may not be necessary at the first version.
 There are several candidates where to place an interface to switch the mode.
 1. `View` tab in User Settings.
 2. `Test` tab on the sidebar.
@@ -75,7 +76,6 @@ There are several candidates where to place an interface to switch the mode.
 4. Somewhere on the editor view.
 
 As a user basically does not switch the mode often, Option 1 and 2 would be better than option 3 and 4.
-
 
 
 ## Sidebar
@@ -86,6 +86,8 @@ User can do the following actions on test sidebar.
 
 ![Sidebar of flow testing](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/flowtesting_sidebar.png)
 
+
+# Development
 ## Flow data
 Need to consider how to store the information of test nodes.  There are two options.
 Option 1 is to store into flow.json. Option 2 is to create a new file test.json.
@@ -95,4 +97,4 @@ Option 1 is to store into flow.json. Option 2 is to create a new file test.json.
   - Data will get larger even if a user does not need to run a test.
 - Option 2 (test.json)
   - Can divide production code and test code.
-  - Affect to storage API to load a new file.
+  - Need a function for storage API to load a new file.
