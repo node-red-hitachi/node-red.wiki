@@ -24,6 +24,8 @@ Basic requirements of this tool are as follows.
 There are two new nodes called test-in node and test-out node.  Test-in node sends a mock message on behalf of the actual input node such as http-in node.  Test-out node receives a message on behalf of the actual output node such as http-response node.
 One test case consists of exactly one test-in node and one test-out node.
 
+![Flow testing model](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/FlowTestingModel.png)
+
 The requirements of test node are as follows.
 - Do nothing when it is NOT in a testing mode.
 - Appear only in a testing mode.
@@ -33,7 +35,9 @@ The requirements of test node are as follows.
 Test-in node specifies one or more test patterns so that one test-in node can run multiple test cases.
 Test-in node has the following properties.
 - target node to be substituted by test-in node
+  - all nodes except for test nodes are shown.
 - test-out node that you expect to receive a result message
+  - all test nodes are shown.
 - message payload of test cases
 
 Test-in node has three main properties to specify the above three items.
@@ -45,6 +49,7 @@ Test-out node verifies whether the received message is exactly the expected valu
 Test-out node has the following properties.
 - expected message payload
 - target node to be substituted by test-out node
+  - all nodes except for test nodes are shown.
 
 ## Testing mode
 As described in test node section, Node-RED needs to change the mode from production to testing, and vice versa.
