@@ -37,30 +37,32 @@ Test-in node specifies one or more test cases so that one test-in node can run m
 ![Testing in node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-in_node_properties.png)
 
 - Target
-  - Specify a target node to be substituted by test-in node.
+  - Specifies a target node to be substituted by a test-in node.
   - When you click the link on the right, all nodes except for test nodes will be shown.
 - Cases
-  - Specify test cases.  You can add a test case by clicking `add` button.
+  - Specifies test cases.  You can add a test case by clicking `add` button.
   - Each test case has `Label` and `Message` properties.
 - Label
-  - describes the name of the test case.
+  - Describes the name of the test case.
 - Message
-  - describes the properties of a message.
-  - Although it would be nice to specify each message property on GUI, simply specify JSON data at the first version.
-
+  - Describes the properties of a message.
+  - Although it would be nice to specify each message property on GUI, simply specifying JSON data is a good starting point for the first version.
 
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
 
 ![Testing out node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-out_node_properties.png)
 
+- Cases
+  - Specifies one or more test-in nodes.  In each test-in node, one or more test cases can be specified.
 - Test in
-  - Specify a test-in node corresponding to this test-out node.
+  - Specifies a test-in node corresponding to this test-out node.
   - When you click the link on the right, all test-in nodes will be shown.
 - Label
-  - Select a label that the specific test-out node has.
+  - Selects a label that the specific test-out node has.
+  - When you click the list, show all labels in the test-in node.
 - Expected
-  - describes the expected property value of a message.
+  - Describes the expected property value of a message.
   - In the case that the test-out node receives a message without specifying the case here, the test will result in failure.
 
 ## Testing mode
