@@ -47,6 +47,7 @@ Test-in node specifies one or more test cases so that one test-in node can run m
 - Message
   - Describes the properties of a message.
   - Although it would be nice to specify each message property on GUI, simply specifying JSON data is a good starting point for the first version.
+  - Some properties such as `msg.req` of http-in node cannot be completely expressed with JSON.  This is a fundamental restriction of flow testing.
 
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
@@ -82,15 +83,11 @@ To express the substitution with testing nodes, there are several design options
 - Connect a wire between substituted node and test in/out node (when clicked).
 
 ### Switch the mode
-A user can see only the original flow without test nodes if Node-RED provides the functionality switching a mode.  This may not be necessary at the first version.
-There are several candidates where to place an interface to switch the mode.
-1. `View` tab in User Settings.
-2. `Test` tab on the sidebar.
-3. Menu
-4. Somewhere on the editor view.
-
-As a user basically does not switch the mode often, Option 1 and 2 would be better than option 3 and 4.
-
+A user can see only the original flow without test nodes if Node-RED provides the functionality switching a mode.  This may not be necessary for the first version.
+To realize the switch, the following implementation is necessary.
+- Add a `test` tab on the sidebar
+- Add a button to switch the mode on the `test` tab.
+  - Although changing the mode right after opening a `test` tab is an option, that cannot notify to runtime server.
 
 ## Sidebar
 User can do the following actions on test sidebar.
