@@ -32,17 +32,17 @@ The requirements of test node are as follows.
 - Substitute input node and output node in a testing mode. (named as `shadowing`)
 
 ### test-in node
-Test-in node specifies one or more test patterns so that one test-in node can run multiple test cases.
-Test-in node has the following properties.
-- target node to be substituted by test-in node
-  - all nodes except for test nodes are shown.
-- test-out node that you expect to receive a result message
-  - all test nodes are shown.
-- message payload of test cases
-
-Test-in node has three main properties to specify the above three items.
+Test-in node specifies one or more test cases so that one test-in node can run multiple test cases.
 
 ![Testing in node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-in_node_properties.png)
+
+- Target
+  - Specify a target node to be substituted by test-in node.
+  - When you click the link on the right, all nodes except for test nodes are shown.
+- Cases
+  - Specify test cases.
+  - Each test case has `Label` and `Message`.  `Label` describes the name of the test case. `Message` describes the properties of a message.  Although it would be nice to specify each message property on GUI, simply specify JSON data at the first version.
+
 
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
@@ -50,6 +50,9 @@ Test-out node has the following properties.
 - expected message payload
 - target node to be substituted by test-out node
   - all nodes except for test nodes are shown.
+
+![Testing out node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-out_node_properties.png)
+
 
 ## Testing mode
 As described in test node section, Node-RED needs to change the mode from production to testing, and vice versa.
