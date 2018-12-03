@@ -20,4 +20,7 @@ After a user adjusts the layout on the window:
 - If the user clicks `Done` button, the change will be affected on the editor.
 - If the user clicks `Cancel` button, the change will be discarded.
 
+
+![Layout tool](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/layout_tool/Layout_tool_overview.png)
+
 # Development
