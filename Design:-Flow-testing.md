@@ -38,21 +38,30 @@ Test-in node specifies one or more test cases so that one test-in node can run m
 
 - Target
   - Specify a target node to be substituted by test-in node.
-  - When you click the link on the right, all nodes except for test nodes are shown.
+  - When you click the link on the right, all nodes except for test nodes will be shown.
 - Cases
-  - Specify test cases.
-  - Each test case has `Label` and `Message`.  `Label` describes the name of the test case. `Message` describes the properties of a message.  Although it would be nice to specify each message property on GUI, simply specify JSON data at the first version.
+  - Specify test cases.  You can add a test case by clicking `add` button.
+  - Each test case has `Label` and `Message` properties.
+- Label
+  - describes the name of the test case.
+- Message
+  - describes the properties of a message.
+  - Although it would be nice to specify each message property on GUI, simply specify JSON data at the first version.
 
 
 ### test-out node
 Test-out node verifies whether the received message is exactly the expected value or not.
-Test-out node has the following properties.
-- expected message payload
-- target node to be substituted by test-out node
-  - all nodes except for test nodes are shown.
 
 ![Testing out node properties](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/flow_testing/test-out_node_properties.png)
 
+- Test in
+  - Specify a test-in node corresponding to this test-out node.
+  - When you click the link on the right, all test-in nodes will be shown.
+- Label
+  - Select a label that the specific test-out node has.
+- Expected
+  - describes the expected property value of a message.
+  - In the case that the test-out node receives a message without specifying the case here, the test will result in failure.
 
 ## Testing mode
 As described in test node section, Node-RED needs to change the mode from production to testing, and vice versa.
