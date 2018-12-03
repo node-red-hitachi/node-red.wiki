@@ -113,3 +113,7 @@ Option 1 is to store into flow.json. Option 2 is to create a new file test.json.
 
 ## Test driver
 Needs additional discussion about which test driver should be used.  If it is possible to show test results on the sidebar using Mocha, using Mocha would be good.  Otherwise, we may need to implement test driver by ourselves.
+
+# CLI
+This flow testing needs to be run on the CLI for targeting to run automatically on Travis CI when receiving a pull request on GitHub.
+When running `grunt test-flow`, Node-RED runs flow testing then outputs each result such as the existing Mocha tests.
