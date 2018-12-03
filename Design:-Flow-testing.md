@@ -91,6 +91,7 @@ To realize the switch, the following implementation is necessary.
 
 ## Sidebar
 User can do the following actions on test sidebar.
+- Click `test mode` button to enable testing mode.
 - Choose test cases to run.
 - Click `Run` button to start testing.
 - See the result of each test case.
