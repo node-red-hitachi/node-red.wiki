@@ -1,6 +1,6 @@
 # Supported Loop Types
 
-# Wwhile Loop
+# While Loop
 
 # Foreach Loop
 
