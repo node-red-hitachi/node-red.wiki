@@ -116,4 +116,4 @@ Needs additional discussion about which test driver should be used.  If it is po
 
 # CLI
 This flow testing needs to be run on the CLI for targeting to run automatically on Travis CI when receiving a pull request on GitHub.
-When running `grunt test-flow`, Node-RED runs flow testing then outputs each result such as the existing Mocha tests.
+When running a command like `grunt test-flow`, Node-RED runs flow testing then outputs each result such as the existing Mocha tests.
