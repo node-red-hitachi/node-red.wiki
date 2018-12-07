@@ -18,12 +18,17 @@ To show the layout tool of dashboard, Add `layout` button on the tab menu.
 When a user clicks the `layout` button, the window of a layout tool will appear.  It should look like the maximized window of function node.
 After a user adjusts the layout on the window:
 - If the user clicks `Done` button:
-  - inserts spacedout widget if necessary.
+  - inserts and/or removes ui_spacer widgets as necessary.
   - updates the layout of sidebar and workspace.
 - If the user clicks `Cancel` button, the change will be discarded.
 
 
 ![Layout tool](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/layout_tool/Layout_tool_overview.png)
+
+## Potential useful libraries
+
+ - Gridstack - http://gridstackjs.com/
+ - Muuri - https://github.com/haltu/muuri
 
 
 # Future discussion
