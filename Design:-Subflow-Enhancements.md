@@ -26,7 +26,7 @@ SInce adding interface to speciy SUBFLOW color is trivial one, we discuss enhanc
 
 Next figure shows a process to define new paramer settings UI for a SUBFLOW.
 
-![Subflow-dev-process](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/Subflow-dev-process.png)
+![Subflow-dev-process](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/Subflow-dev-process.png)
 
 **UI Edit Panel** is added to **SUBFLOW Template Edit Panel** of a SUBFLOW.  Simple parameter setting UI for the SUBFLOW can be created using this panelby adding UI items on UI items list.  Created UI can be previewed by clicking **preview** button or selecting preview tab.
 
@@ -42,7 +42,7 @@ Currently, environment variable in Node-RED is stored within single global name 
 
 When accessing envaironment variable value, environment variable definition of enclosing context up to top-level flow are looked up if not found.  If no definition is found, *undefined* is returned.
 
-![env-var](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/env-var.png)
+![env-var](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/env-var.png)
 
 
 
@@ -50,11 +50,11 @@ When accessing envaironment variable value, environment variable definition of e
 
 **Edit UI Panel** have **add** button at the bottom.  By clicking this button, new UI item  can be added to UI items list.  UI items are shown from top to bottom in generated parameter settings UI.  Order of UI items can be rearragned by dragging an item in the list.
 
-![UI-edit-panel](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/UI-edit-panel.png)
+![UI-edit-panel](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-edit-panel.png)
 
 UI item definition consists of following sub-items:
 
-![UI-element](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/UI-element01.png)
+![UI-element](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-element01.png)
 
 - **name **- name of defined UI item. Used to access input value.
 
@@ -62,7 +62,7 @@ UI item definition consists of following sub-items:
 
   **label** field appearence is as follows:
 
-  ![field-label](images/Subflow/field-label.png)
+  ![field-label](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-label.png)
 
 - **type** - type of defined item. Currently following types are supported:
 
@@ -81,7 +81,7 @@ UI item definition consists of following sub-items:
 
 **type** field appearence is as follows:
 
-![field-type](images/Subflow/field-type.png)
+![field-type](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-type.png)
 
 - **tgt. type** - type of target to which input value is stored.  Curtly supported tgt. types are as follow:
 
@@ -94,17 +94,17 @@ UI item definition consists of following sub-items:
 
   **tgt. type** field appearence is as follows:
 
-  ![field-tgt](images/Subflow/field-tgt.png)
+  ![field-tgt](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-tgt.png)
 
 - **target** - specification of target for selected **tgt. type**.
 
   If **tgt. type** is **env var**, **target** field appearence is as follows:
 
-  ![field-target-envvar](images/Subflow/field-target-envvar.png)
+  ![field-target-envvar](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-target-envvar.png)
 
   If **tgt. type** is **node property**, **target** field appearence is as follows:
 
-  ![field-target-target](images/Subflow/field-target-target.png)
+  ![field-target-target](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-target-target.png)
 
 - **type specific inputs** - input items specific to each UI item type.
 
@@ -116,11 +116,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-simple](images/Subflow/UI-def-simple.png)
+  ![UI-def-simple](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-simple.png)
 
 - UI Appearance
 
-  ![UI-app-simple](images/Subflow/UI-app-simple.png)
+  ![UI-app-simple](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-simple.png)
 
 - Environment Variable
 
@@ -134,11 +134,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-any](images/Subflow/UI-def-any0.png)
+  ![UI-def-any](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-any0.png)
 
 - UI Appearance
 
-  ![UI-app-any](images/Subflow/UI-app-any.png)
+  ![UI-app-any](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-any.png)
 
 - Environment Variable
 
@@ -148,11 +148,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-label](images/Subflow/UI-def-label.png)
+  ![UI-def-label](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-label.png)
 
 - UI Appearance
 
-  ![UI-app-label](images/Subflow/UI-app-label.png)
+  ![UI-app-label](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-label.png)
 
 - Environment Variable
 
@@ -165,11 +165,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-menu](images/Subflow/UI-def-menu.png)
+  ![UI-def-menu](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-menu.png)
 
 - UI Appearance
 
-  ![UI-app-menu](images/Subflow/UI-app-menu.png)
+  ![UI-app-menu](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-menu.png)
 
 - Environment Variable
 
@@ -183,11 +183,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-checkbox](images/Subflow/UI-def-checkbox.png)
+  ![UI-def-checkbox](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-checkbox.png)
 
 - UI Appearance
 
-  ![UI-app-checkbox](images/Subflow/UI-app-checkbox.png)
+  ![UI-app-checkbox](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-checkbox.png)
 
 - Environment Variable
 
@@ -201,11 +201,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-spinner](images/Subflow/UI-def-spinner.png)
+  ![UI-def-spinner](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-spinner.png)
 
 - UI Appearance
 
-  ![UI-app-spinner](images/Subflow/UI-app-spinner.png)
+  ![UI-app-spinner](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-spinner.png)
 
 - Environment Variable
 
@@ -219,11 +219,11 @@ This section describes UI definition, UI appearance, and environment variable de
 
 - UI Definition
 
-  ![UI-def-node](images/Subflow/UI-def-node.png)
+  ![UI-def-node](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-node.png)
 
 - UI Appearance
 
-  ![UI-app-node](images/Subflow/UI-app-node.png)
+  ![UI-app-node](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-node.png)
 
 - environment variable
 
@@ -241,7 +241,7 @@ This section describes UI definition, UI appearance, and environment variable de
 
 A SUBFLOW template can be customized as new SUBFLOW template to be used for specific purpose/domain.  It can be accompulished by selecting **Customize** button after modifying existing SUBFLOW template.
 
-![Subflow-Instantiation](images/Subflow/Subflow-Instantiation.png)
+![Subflow-Instantiation](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/Subflow-Instantiation.png)
 
 # Exporting SUBFLOW as Node
 
@@ -258,13 +258,13 @@ By adding customization capability of Subflow, Subflow can define similar functi
 
 This enables even novice IT users creating, modifying, and sharing nodes without much efforts (e.g. no use of command-line tools or JavaScript/HTML coding) using SUBFLOW.
 
-![Subflow-export](images/Subflow/Subflow-export.png)
+![Subflow-export](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/Subflow-export.png)
 
 ## Exporting SUBFLOW Node
 
 Node can be exported as JSON code or converted to a Node. 
 
-![Subflow-export-UI](images/Subflow/Subflow-export-UI.png)
+![Subflow-export-UI](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/Subflow-export-UI.png)
 
 By clicking **Export** button on Subflow Setting Panel of Subflow template, Subflow Export Panel is shown.
 
@@ -276,7 +276,7 @@ New node created from SUBFLOW is sealed.  Thus, its internal flow or UI definiti
 
 Node represented as JSON data can be imported in Node-RED environment from palette management UI.
 
-![Subflow-import-UI](images/Subflow/Subflow-import-UI.png)
+![Subflow-import-UI](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/Subflow-import-UI.png)
 
 There is **Install(JSON)** button on top of the panel.  After importing JSON, new node is installed on editor palette.
 
@@ -286,7 +286,7 @@ There is **Install(JSON)** button on top of the panel.  After importing JSON, ne
 
 In a SUBFLOW, flow context of enclosing context (flow or subflow) can be accessed using **$parent** property of flow context.  **$parent** can be used multiple times up to top-level flow.  If **$parent** is applied to top-level flow, **undefined** value is returned.
 
-![Subflow-context-parent](images/Subflow/Subflow-context-parent.png)
+![Subflow-context-parent](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/Subflow-context-parent.png)
 
 The result of keys function on flow context do not contain **$parent** property.
 
