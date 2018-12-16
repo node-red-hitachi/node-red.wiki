@@ -56,7 +56,7 @@ UI item definition consists of following sub-items:
 
 ![UI-element](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-element01.png)
 
-- **name **- name of defined UI item. Used to access input value.
+- **name** - name of defined UI item. Used to access input value.
 
 - **label** - label of defined UI item.  HTML tags can be used in label definition.  For internationalization (i18n) of label text, locale of the text can be selected from menu. 
 
@@ -66,22 +66,22 @@ UI item definition consists of following sub-items:
 
 - **type** - type of defined item. Currently following types are supported:
 
-| type              | input item                                          | description                                                  |
-| ----------------- | --------------------------------------------------- | ------------------------------------------------------------ |
-| *simple type*     | - initial value                                     | simple input for basic types supported by TypedInput such as string, number, etc. |
-| **any**           | - selection of candidate types<br />- initial value | set of basic types supported by TypedInput                   |
-| **label**         | -                                                   | only show label                                              |
-| **menu**          | - menu items<br />- initial value                   | select one item from list of menu items                      |
-| **checkbox**      | - label<br />- initial value                        | checkbox to select from items                                |
-| **spinner**       | - initial value                                     | spinner input of numeric value                               |
-| **node**          | - target node                                       | select from set of nodes                                     |
-| **node property** | - target property of a node                         | select from set of node properties                           |
-| **ui_group**      | - group of UI widget                                | select group of Node-RED Dashboard                           |
-| **ui_size**       | - size of UI widget                                 | set size of Node-RED Dashboard UI Widget                     |
+  | type              | input item                                          | description                                                  |
+  | ----------------- | --------------------------------------------------- | ------------------------------------------------------------ |
+  | *simple type*     | - initial value                                     | simple input for basic types supported by TypedInput such as string, number, etc. |
+  | **any**           | - selection of candidate types<br />- initial value | set of basic types supported by TypedInput                   |
+  | **label**         | -                                                   | only show label                                              |
+  | **menu**          | - menu items<br />- initial value                   | select one item from list of menu items                      |
+  | **checkbox**      | - label<br />- initial value                        | checkbox to select from items                                |
+  | **spinner**       | - initial value                                     | spinner input of numeric value                               |
+  | **node**          | - target node                                       | select from set of nodes                                     |
+  | **node property** | - target property of a node                         | select from set of node properties                           |
+  | **ui_group**      | - group of UI widget                                | select group of Node-RED Dashboard                           |
+  | **ui_size**       | - size of UI widget                                 | set size of Node-RED Dashboard UI Widget                     |
 
-**type** field appearence is as follows:
+  **type** field appearence is as follows:
 
-![field-type](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-type.png)
+  ![field-type](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/field-type.png)
 
 - **tgt. type** - type of target to which input value is stored.  Curtly supported tgt. types are as follow:
 
@@ -118,6 +118,8 @@ This section describes UI definition, UI appearance, and environment variable de
 
   ![UI-def-simple](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-simple.png)
 
+  - **initial value** accepts a value of type specified by **<type>** field.
+
 - UI Appearance
 
   ![UI-app-simple](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-simple.png)
@@ -136,9 +138,14 @@ This section describes UI definition, UI appearance, and environment variable de
 
   ![UI-def-any](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-any0.png)
 
+  - A set of candidate types can be selected by checkbox.
+  - Initial value can be defined using **initial value** field.
+
 - UI Appearance
 
   ![UI-app-any](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-any.png)
+
+  - A value can be input using **TypedInput** interface.
 
 - Environment Variable
 
@@ -167,6 +174,9 @@ This section describes UI definition, UI appearance, and environment variable de
 
   ![UI-def-menu](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-menu.png)
 
+  - menu items are defined by adding *item label* (with locale) and its *value* pair.
+  - initial value of menu can be defined using **initial value** menu.
+
 - UI Appearance
 
   ![UI-app-menu](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-menu.png)
@@ -176,8 +186,8 @@ This section describes UI definition, UI appearance, and environment variable de
   | name        | value                                                        |
   | ----------- | ------------------------------------------------------------ |
   | *name*      | *value* of selected item                                     |
-  | *name*_type | “me”                                                         |
-  |             | JavaScript object that represents input information.  It contains following properties:<br />- name: name of field<br />- label: label of field<br />- value: value of selected item<br />- type: “menu"<br />- target_type: “env var”, “node”, or “node property”<br />- target: name or [id, name]<br />- items: list of objects with following properties:<br />  + labels: list of objects with following properties:<br />     * lang: locale of label<br />     * label: label<br />  + value: value of item |
+  | *name*_type | "menu"                                                         |
+  | *name*_info | JavaScript object that represents input information.  It contains following properties:<br />- name: name of field<br />- label: label of field<br />- value: value of selected item<br />- type: “menu"<br />- target_type: “env var”, “node”, or “node property”<br />- target: name or [id, name]<br />- items: list of objects with following properties:<br />  + labels: list of objects with following properties:<br />     * lang: locale of label<br />     * label: label<br />  + value: value of item |
 
 #### **checkbox**
 
@@ -185,9 +195,13 @@ This section describes UI definition, UI appearance, and environment variable de
 
   ![UI-def-checkbox](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-checkbox.png)
 
+  - initial value (**true** or **false**) can be defined by **initial value** field.
+
 - UI Appearance
 
   ![UI-app-checkbox](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-checkbox.png)
+
+  - item label is shown after check box.
 
 - Environment Variable
 
@@ -203,17 +217,19 @@ This section describes UI definition, UI appearance, and environment variable de
 
   ![UI-def-spinner](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-spinner.png)
 
+  - initial value can be defined by **initial value** field.
+
 - UI Appearance
 
   ![UI-app-spinner](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-spinner.png)
 
 - Environment Variable
 
-  | name   | value                                                        |
-  | ------ | ------------------------------------------------------------ |
-  | *name* | numeric value                                                |
-  |        | “spinner”                                                    |
-  |        | JavaScript object that represents input information.  It contains following properties:<br />- name: name of field<br />- label: label of field<br />- value: numeric value<br />- type: “spinner"<br />- target_type: “env var” or “node property”<br />- target: name or [id, name] |
+  | name        | value                                                        |
+  | ----------- | ------------------------------------------------------------ |
+  | *name*      | numeric value                                                |
+  | *name*_type | “spinner”                                                    |
+  | *name*_info | JavaScript object that represents input information.  It contains following properties:<br />- name: name of field<br />- label: label of field<br />- value: numeric value<br />- type: “spinner"<br />- target_type: “env var” or “node property”<br />- target: name or [id, name] |
 
 #### node
 
@@ -221,17 +237,18 @@ This section describes UI definition, UI appearance, and environment variable de
 
   ![UI-def-node](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-def-node.png)
 
+  - **filter** specifies a regular expression that filters node type.
+
 - UI Appearance
 
   ![UI-app-node](https://raw.githubusercontent.com/wiki/node-red-hitachi/node-red/images/Subflow/UI-app-node.png)
 
 - environment variable
 
-  | name   |                                                              |
-  | ------ | ------------------------------------------------------------ |
-  | *name* |                                                              |
-  |        | “”                                                           |
-  |        | JavaScript object that represents input information.  It contains following properties:<br />- name: name of field<br />- label: label of field<br />- value: numeric value<br />- type: “node"<br />- target_type: “env var” or “node property”<br />- target: name or [id, name] |
+  | name        | node ID                                                      |
+  | ----------- | ------------------------------------------------------------ |
+  | *name*_type | "node"                                                  |
+  | *name*_info | JavaScript object that represents input information.  It contains following properties:<br />- name: name of field<br />- label: label of field<br />- value: numeric value<br />- type: “node"<br />- target_type: “env var” or “node property”<br />- target: name or [id, name] |
 
 #### node property
 
@@ -298,6 +315,7 @@ The result of keys function on flow context do not contain **$parent** property.
 
 # Implementation Plan
 
-- Phase1: UI definition, Environment Variable, and Scope enhancements.
-- Phase2: Exporting as Node
-- Phase3: Subflow Instantiation
+- Phase1: Environment Variable, and Scope enhancements.
+- Phase2: UI definition, Environment Variable, and Scope enhancements.
+- Phase3: Exporting as Node
+- Phase4: Subflow Instantiation
