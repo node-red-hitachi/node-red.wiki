@@ -26,7 +26,7 @@ SInce adding interface to speciy SUBFLOW color is trivial one, we discuss enhanc
 
 Next figure shows a process to define new paramer settings UI for a SUBFLOW.
 
-![Subflow-dev-process](images/Subflow/Subflow-dev-process.png)
+![Subflow-dev-process](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/Subflow-dev-process.png)
 
 **UI Edit Panel** is added to **SUBFLOW Template Edit Panel** of a SUBFLOW.  Simple parameter setting UI for the SUBFLOW can be created using this panelby adding UI items on UI items list.  Created UI can be previewed by clicking **preview** button or selecting preview tab.
 
@@ -42,19 +42,19 @@ Currently, environment variable in Node-RED is stored within single global name 
 
 When accessing envaironment variable value, environment variable definition of enclosing context up to top-level flow are looked up if not found.  If no definition is found, *undefined* is returned.
 
-![env-var](images/Subflow/env-var.png)
+![env-var](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/env-var.png)
 
 
 
-###Edit UI Panel
+### Edit UI Panel
 
 **Edit UI Panel** have **add** button at the bottom.  By clicking this button, new UI item  can be added to UI items list.  UI items are shown from top to bottom in generated parameter settings UI.  Order of UI items can be rearragned by dragging an item in the list.
 
-![UI-edit-panel](images/Subflow/UI-edit-panel.png)
+![UI-edit-panel](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/UI-edit-panel.png)
 
 UI item definition consists of following sub-items:
 
-![UI-element](images/Subflow/UI-element01.png)
+![UI-element](https://github.com/HiroyasuNishiyama/docs/raw/master/wiki/images/Subflow/UI-element01.png)
 
 - **name **- name of defined UI item. Used to access input value.
 
