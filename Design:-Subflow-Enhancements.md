@@ -252,7 +252,7 @@ This section describes UI definition, UI appearance, and environment variable de
 
 #### node property
 
-*T.B.D.*
+*T.B.D.* (will be implemented as an extension of **TypedInput** interface)
 
 ## Subflow Instantiation
 
@@ -312,6 +312,14 @@ The result of keys function on flow context do not contain **$parent** property.
 - Implementation of Generic Nodes
 
   Enhancement to Function Node and ui_template Node should be considered to allow implementation of complex features as Subflow.  This includes use of external JavaScript libraries, code execution without VM module, etc.  Support for invoking external services using Swagger definition should also considered.
+
+- Library Enhancements
+
+*T.B.D.*
+
+- Node JSON Format
+
+*T.B.D.*
 
 # Implementation Plan
 
