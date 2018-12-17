@@ -315,11 +315,15 @@ The result of keys function on flow context do not contain **$parent** property.
 
 - Library Enhancements
 
-*T.B.D.*
+  *T.B.D.*
 
 - Node JSON Format
 
-*T.B.D.*
+  *T.B.D.*
+
+- UI Setting Meta-data Representation
+
+  *T.B.D.*
 
 # Implementation Plan
 
