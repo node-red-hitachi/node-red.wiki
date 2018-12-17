@@ -1,10 +1,14 @@
 There are many situations where executing other flow/node in place of a node in a flow is useful similar to procedure call in other programming language.
 
+![call-node-background](images/call-node/call-node-background.png)
+
+The top-left flow and the top-right flow has similar structure - read message, apply some process, then output message.   If we can replace a node execution with other node or flow, we can create reusable flow pattern (template flow).  In this case, the middle flow represents a reusable flow pattern of two flows on the top.   If we can replace execution of *Call#1* with *In#1A* and *Call#2* with *Out#2A*, we can obtain similar flow as top-left one.  Similarly, if we can replace execution of *Call#*1 with *In#1*B and *Call#2* with *Out#2*B, we can obtain similar flow as top-right one.  *Call Node* proposed by this document can support creation of such kind of reusable flows.
+
 # Proposals
 
 This document describes two proposal on this: **call node** and **link-call node**.
 
-## Proposal 1: Call $Node$
+## Proposal 1: Call Node
 
 - A node specified by a **Call node** setting panel is invoked in place of the Call node as if the node is placed at the Call node location.  
 
