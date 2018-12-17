@@ -1,5 +1,7 @@
 _**This is a work in progress.**_
 
+The original contents are [here](https://github.com/node-red/node-red/wiki/Dashboard-layout-tool).
+
 # Description
 User cannot visually design a layout of dashboard widgets.  This layout tool will allow a user to re-arrange dashboard widgets by drag & drop.
 
