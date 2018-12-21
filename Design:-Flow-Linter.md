@@ -1,5 +1,3 @@
- **_Underconstruction_**
-
 # Purpose
 Node-RED makes it easy to program by wiring nodes together.  But sometimes, because of its less restrictive nature, programmer may write flows that are hard to understand.  For example: 
 - Function node that has no name or description.  The reader need to read internal JavaScript code to understand what the node do,
@@ -27,15 +25,15 @@ The flow linter provides a framework that automatically checks whether a flow is
 # User interface
 
 ## Command-line interface (batch-style)
-![External CLI](external-cli.png)
+![External CLI](https://github.com/node-red-hitachi/node-red/wiki/images/linter/external-cli.png)
 
 ## Integrated in Editor (in Sidebar, batch-style)
-![Sidebar](sidebar.png)
+![Sidebar](https://github.com/node-red-hitachi/node-red/wiki/images/linter/sidebar.png)
 
 
 # Architecture
 
-![Functional diagram](func-diagram.png)
+![Functional diagram](https://github.com/node-red-hitachi/node-red/wiki/images/linter/func-diagram.png)
 
 ## Flow manipulation API
 The flow manipulation API provides a highlevel interface to handle flow.json file.
@@ -111,8 +109,8 @@ module.exports = {
 - Rule configuration UI
 - Make rules be exported as JSON format and can be included in flow.json so that developers can distribute flow templates with their own restrictions.
 - On-the-fly checking in Editor
-![On the fly](on-the-fly.png)
+![On the fly](https://github.com/node-red-hitachi/node-red/wiki/images/linter/on-the-fly.png)
 
 # Related works
-- [Design: Flow Manipulation API](Design:-Flow-Manipulation-API.md)
+- [Design: Flow Manipulation API](https://github.com/node-red-hitachi/node-red/wiki/Design%3A-Flow-Manipulation-API)
 
