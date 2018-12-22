@@ -44,7 +44,7 @@ This document describes two proposal on this: **call node** and **link-call node
 
 ## Discussion
 
-|                | Pros                                                         | Co                                                           |
+|                | Pros                                                         | Cons                                                         |
 | -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Call Node      | - can prohibit creation of illegal flow<br />- meta-data in a message is not needed | - target node is restricted to single node<br />- nested call needs creation of subflow<br />- needs flow of control concept |
 | Link-Call Node | - can call arbitrary flow fragments<br />- similar to link node concept | - unmatched link-in/out creates illegal flow<br />- meta-data should be maintained in messages passed in called flow |
