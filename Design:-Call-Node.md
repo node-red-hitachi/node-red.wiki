@@ -17,7 +17,7 @@ This document describes two proposal on this: **call node** and **link-call node
   ![call-node](images/call-node/call-node.png)
 
 - Number of output port of a call node and its target node must be the same. Otherwise, error is reported.
-- Call node specifies single target node in its settings panel.  If calling a flow fragment is needed, the flow must be converted to Subflow.
+- Call node specifies single target node in its settings panel.  If calling a flow fragment is needed, the flow must be converted to a Subflow.  Nested call can be implemented placing a call node indide a target subflow node.
 - Call node has two modes: **Direct** and **Indirect**
   - **Direct mode**
     - Target node is specified directly by call node’s setting
@@ -34,17 +34,17 @@ This document describes two proposal on this: **call node** and **link-call node
 
   ![link-call-node](images/call-node/link-call-node.png)
 
-- Link-call node specifies relationship between input to link-in, outputs to link-outs in settings panel.
+- Link-call node specifies relationship between input a node to link-in, outputs to link-outs toin settings panel.
 
 - Any number of nodes can be contained between link-in and link-out nodes.  
 
 - Link-call node can be arbitrary nested.
 
-- In order to process flow of control and flow of messages appropriately, some meta-data must be retained in the flow between link-in and link-out.
+- In order to process flow of control and flow of messages appropriately, some meta-data must be retained in the flow between link-in and link-out.  This means the meta-data must be retained when a message is passed through called flow fragment.
 
 ## Discussion
 
-|                | P                                                            | C                                                            |
+|                | Pros                                                         | Co                                                           |
 | -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Call Node      | - can prohibit creation of illegal flow<br />- meta-data in a message is not needed | - target node is restricted to single node<br />- nested call needs creation of subflow<br />- needs flow of control concept |
 | Link-Call Node | - can call arbitrary flow fragments<br />- similar to link node concept | - unmatched link-in/out creates illegal flow<br />- meta-data should be maintained in messages passed in called flow |
@@ -55,5 +55,10 @@ This document describes two proposal on this: **call node** and **link-call node
 
 Call node or Call-Link node introduced a flow of control that is not explicitly represented as nodes connection.  This makes understanding flow difficult.  To cope with this, introduction of new form of nodes link seems to be useful. 
 
-We introduce **Control Link** that represents special kind of implicit control flow such as introduced by Call/Call-Link node.  It connects from bottom of Call/Call-Link node to top of target node.  This **Control Link** may be useful for representing implicit control flow introduced by Catch/Status/Complete node.
+We introduce **Control Link** that represents special kind of implicit control flow such as introduced by Call/Call-Link node.  It connects from bottom of Call/Call-Link node to top of target node.  The port at bottom at top of nodes are called **Control Port**.  This **Control Link** should be useful for representing implicit control flow introduced by Catch/Status/Complete node.
 
+![control-link](images/call-node/control-link.png)
+
+When Call/Call-Link node is placed inside SUBFLOW, the subflow can have control port that connects Call/Call-Link inside the subflow to target nodes.
+
+![call-in-subflow](images/call-node/call-in-subflow.png)
