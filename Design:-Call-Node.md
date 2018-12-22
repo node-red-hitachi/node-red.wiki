@@ -1,10 +1,16 @@
+# Background
+
 There are many situations where executing other flow/node in place of a node in a flow is useful similar to procedure call in other programming language.
+
+![call-node-background](images/call-node/call-node-background.png)
+
+The top-left flow and the top-right flow has similar structure - read message, apply some process, then output message.   If we can replace a node execution with other node or flow, we can create reusable flow pattern (template flow).  In this case, the middle flow represents a reusable flow pattern of two flows on the top.   If we can replace execution of *Call#1* with *In#1A* and *Call#2* with *Out#2A*, we can obtain similar flow as top-left one.  Similarly, if we can replace execution of *Call#*1 with *In#1*B and *Call#2* with *Out#2*B, we can obtain similar flow as top-right one.  *Call Node* proposed by this document can support creation of such kind of reusable flows.
 
 # Proposals
 
 This document describes two proposal on this: **call node** and **link-call node**.
 
-## Proposal 1: Call $Node$
+## Proposal 1: Call Node
 
 - A node specified by a **Call node** setting panel is invoked in place of the Call node as if the node is placed at the Call node location.  
 
@@ -35,4 +41,19 @@ This document describes two proposal on this: **call node** and **link-call node
 - Link-call node can be arbitrary nested.
 
 - In order to process flow of control and flow of messages appropriately, some meta-data must be retained in the flow between link-in and link-out.
+
+## Discussion
+
+|                | P                                                            | C                                                            |
+| -------------- | ------------------------------------------------------------ | ------------------------------------------------------------ |
+| Call Node      | - can prohibit creation of illegal flow<br />- meta-data in a message is not needed | - target node is restricted to single node<br />- nested call needs creation of subflow<br />- needs flow of control concept |
+| Link-Call Node | - can call arbitrary flow fragments<br />- similar to link node concept | - unmatched link-in/out creates illegal flow<br />- meta-data should be maintained in messages passed in called flow |
+
+
+
+# Visual Representation of Nodes Relations
+
+Call node or Call-Link node introduced a flow of control that is not explicitly represented as nodes connection.  This makes understanding flow difficult.  To cope with this, introduction of new form of nodes link seems to be useful. 
+
+We introduce **Control Link** that represents special kind of implicit control flow such as introduced by Call/Call-Link node.  It connects from bottom of Call/Call-Link node to top of target node.  This **Control Link** may be useful for representing implicit control flow introduced by Catch/Status/Complete node.
 
